@@ -149,6 +149,10 @@ maintain.
 A Haddock comment is not in the business of justifying an implementation
 decision; that belongs as a normal comment or in a [Note](notes.md).
 
+API users rely on documented behaviour, so bugs and known limitations should
+never be enshrined into Haddocks as if they were the intended behaviour.
+When it is important to signal a limitation, clearly label it as a limitation. See [§ Guarantees vs accidents](#guarantees-vs-accidents).
+
 ### Comments for maintainers
 
 Internal comments are for understanding and maintaining the codebase.
@@ -158,6 +162,17 @@ the problem and the clarity of the code itself should suffice.
 
 Comments are a last resort for explaining unavoidable subtleties or key linkage.
 
+## Guarantees vs incidental behaviour
+
+Before writing "we do X because Y does Z", find where Z is guaranteed: a
+specification, documented behaviour, or an invariant the code enforces.
+
+  - If Z is guaranteed but the guarantee is undocumented, document it at the
+    source.
+  - If Z is merely what Y happens to do (a bug, a current limitation),
+    the preferred fix is to change Y.
+    Failing that, the comment records a limitation being worked around, in the
+    form "until Y does W", not "because Y does Z".
 
 ## External facts
 
@@ -167,10 +182,3 @@ A reference to a primary source (technical paper, Wikipedia), or a measurement
 that can be re-run, both qualify. "This bang pattern reduces allocations by 5%
 in T12345" does not: the baseline is gone and nothing can be re-measured.
 
-Before writing "we do X because Y does Z", find where Z is guaranteed: a
-specification, documented behaviour, or an invariant the code enforces.
-
-  - If Z is guaranteed but the guarantee is undocumented, document it upstream.
-  - If Z is merely what Y happens to do, the preferred fix is to change Y.
-    Failing that, the comment records a limitation being worked around, in the
-    form "until Y does W", not "because Y does Z".
