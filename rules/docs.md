@@ -33,14 +33,16 @@ quick reminder of something that is only obvious to an expert.
 
 ## Maintenance
 
-Every comment has to be kept in sync with the code it describes. Two cases
-where that upkeep is rarely worth it:
+Every comment has an upkeep cost: it must be revisited whenever the code it
+relates to changes. Two cases where that upkeep is rarely worth it:
 
   - Code under active iteration: each change would invalidate the documentation.
     Keep it minimal and write the real documentation once the dust settles:
     see [§ Defer documenting](#defer-documenting).
-  - Tests, which need at most a quick statement of what they test, usually best
-    left as a single link to a bug tracker.
+  - Tests, which usually need at most a quick statement of what they test (e.g.
+    a single link to a bug tracker). Some running high-level commentary for
+    subtle tests can make sense, but we should not document tests like we do
+    user-facing API.
 
 ## Defer documenting
 
@@ -108,12 +110,14 @@ data Config = Config
 
 Documentation must be /local/ (both spatially and temporally):
 
-  - Temporal locality: the documentation should describe the /current/ state of
-    the code:
-      - it should not be a diff against past history nor speculate about the future;
-      - it should not refer to any private conversations nor internal planning documents;
-      - it should stand on its own and make sense independently to anyone else
-        reading the code.
+  - Temporal locality: the documentation should stand on its own, and make
+    sense to a reader who has the current code in front of them and nothing else:
+      - it should not be a diff against the past, neither openly ("no longer
+        does X") nor in its structure (an explanation still organised around
+        something that is gone);
+      - it should not speculate about the future;
+      - it should not refer to any private conversations nor internal planning
+        documents.
   - Spatial locality: there should be a /single source of truth/ for any piece
     of functionality. Basic smoke test: if the documentation could become false
     when editing far-away code that isn't /obviously/ coupled to the current
@@ -151,7 +155,8 @@ decision; that belongs as a normal comment or in a [Note](notes.md).
 
 API users rely on documented behaviour, so bugs and known limitations should
 never be enshrined into Haddocks as if they were the intended behaviour.
-When it is important to signal a limitation, clearly label it as a limitation. See [§ Guarantees vs accidents](#guarantees-vs-accidents).
+When it is important to signal a limitation, clearly label it as a limitation.
+See [§ Guarantees vs incidental behaviour](#guarantees-vs-incidental-behaviour).
 
 ### Comments for maintainers
 

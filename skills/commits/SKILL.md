@@ -22,7 +22,7 @@ and explaining it.
 
 The commit message should not assume the reader has the relevant context; indeed
 it precisely should /provide/ the context the reader needs to make sense of the
-changes it describes; see [../../rules/docs.md#Locality].
+changes it describes.
 
 Avoid paraphrasing a complex code change: it won't make sense to people who
 don't already know the code, and it will have no value for people who do.
