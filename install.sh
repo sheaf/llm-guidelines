@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# On Windows, make 'ln -s' create native symlinks (or fail) instead of copying.
+export MSYS=winsymlinks:nativestrict
+
 for tool in jq realpath; do
   command -v -- "$tool" >/dev/null || { echo "install.sh: $tool is required but not on PATH" >&2; exit 1; }
 done
