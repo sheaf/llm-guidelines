@@ -73,10 +73,10 @@ attached to.
 
 If the comment gestures at the concept through its relationships ("is used to...", "so that X can..."), it is wrong.
 
-Comments are read in isolation; a sentence that can only be understood by
-re-reading what came before it is too compressed: repeat omitted words rather
-than leaving them implied. Likewise, Haddocks are not read in source
-order, so never write documentation like:
+Haddocks are read in isolation, e.g. by hovering over an occurrence in a faraway
+module, without seeing the rest of the declaration or neighbouring code/comments.
+Repeat omitted words rather than leaving them implied, and never write
+documentation like:
 
 ```hs
 -- | <some docs>
@@ -129,7 +129,6 @@ Documentation must be /local/ (both spatially and temporally):
 
 See also [notes.md#Notes] for genuinely cross-cutting observations, to be used
 sparingly.
- 
 
 ## Haddocks vs comments
 
@@ -146,9 +145,9 @@ lifting – if they don't, perhaps a refactor is necessary.
 
 Document top-level functions and types, pushing documentation into individual
 function arguments, data constructors and record fields when possible.
-For example, instead of "the third argument is ...", directly document the third
-argument using -- ^ syntax. This is both clearer to readers and easier to
-maintain.
+For example, instead of "the third argument is ..." or "the fields a and b are
+...", directly document the argument or fields using -- ^ syntax. This is both
+clearer to readers and easier to maintain.
 
 A Haddock comment is not in the business of justifying an implementation
 decision; that belongs as a normal comment or in a [Note](notes.md).
@@ -169,8 +168,9 @@ Comments are a last resort for explaining unavoidable subtleties or key linkage.
 
 ## Guarantees vs incidental behaviour
 
-Before writing "we do X because Y does Z", find where Z is guaranteed: a
-specification, documented behaviour, or an invariant the code enforces.
+Before claiming "we must do X because Y does Z", in a comment or as a design
+constraint, find where Z is guaranteed: a specification, documented behaviour,
+or an invariant the code enforces.
 
   - If Z is guaranteed but the guarantee is undocumented, document it at the
     source.

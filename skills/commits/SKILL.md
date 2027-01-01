@@ -64,6 +64,6 @@ A poor commit title:
 ## Commit contents
 
 One logical change (or collection of interdependent changes) per commit, so
-that individual changes can reviewed and backported independently.
+that individual changes can be reviewed and backported independently.
 
 Don't split up "add tests + fix the tests".

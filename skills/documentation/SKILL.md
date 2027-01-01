@@ -16,11 +16,12 @@ see [../../rules/docs.md#defer-documenting].
    This will include `TODO(doc)` markers, but do not expect those to be
    exhaustive.
 
-2. For each putative piece of documentation, decide what needs to be (re-)written,
-   if anything at all, as per the standard of [../../rules/docs.md].
+2. For each putative piece of documentation, decide what is worth explaining,
+   as per the standard of [../../rules/docs.md]. If nothing is needed, delete
+   it rather than rewording it.
 
-   In particular, this means that changes to pre-existing comments will
-   require explicit agreement from the user (unless they are mechanical fixes).
+   Changes to pre-existing comments (including deletions) require explicit
+   agreement from the user, unless they are mechanical fixes.
 
 3. Hand over the changes. This could be as individual fixup! commits, or as
    unstaged changes, as per the user's preference.

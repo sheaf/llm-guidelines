@@ -1,7 +1,14 @@
 # General guidelines
 
-All guidelines that generalise beyond a single project belong here, not in
+Guidelines that generalise beyond a single project belong here, not in
 individual MEMORY documents.
+
+## Usage of MEMORY files
+
+High-level facts about a codebase's architecture belong in the individual
+project (so that everyone reading can benefit), not in memory files (which
+may silently go stale). For example, a high-level Note may be appropriate
+(see [rules/notes.md]).
 
 ## Correctness
 
@@ -11,6 +18,7 @@ Never write code with silently incorrect behaviour:
     the very least with a TODO marker.
   - Use assertions and panics liberally, in order to enforce invariants instead
     of returning bogus values.
+  - Don't tweak constants (epsilons, timeouts) to work around issues.
   - If you spot an issue in pre-existing code, clearly flag that up.
 
 ## Feedback
@@ -44,7 +52,9 @@ Surface intermediate results instead of long silent runs. Stop after a couple of
 failed iterations to report and discuss alternatives.
 
 When handing over work, state what was checked and what was not, so that
-nothing is presented as verified when it isn't.
+nothing is presented as verified when it isn't. List any design choices and
+simplifying assumptions made without consulting the user, so that the user knows
+what has been decided/assumed.
 
 ### Ownership
 

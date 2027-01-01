@@ -72,7 +72,7 @@ and similarly for changes in datatypes (via pattern match warnings).
 
 Structure the code to leverage this, so that a refactor naturally ripples
 through the codebase. Changes that do not propagate in this manner indicate
-a mis-design (e.g. "now you have to to call some function of type `IO ()`"
+a mis-design (e.g. "now you have to call some function of type `IO ()`"
 as opposed to "the only way I can update my code is by calling this specific
 function of type `A -> B` to get a value of type `B`).
 
@@ -133,3 +133,7 @@ Use consistent nomenclature. For example, mixing `Instant`, `Moment`,
 `Timestamp` for a single concept will send readers hunting for a difference
 that isn't there. The existence of such types also indicates a genuine
 data representation problem that should be solved by de-duplicating.
+
+Follow established names from the standard library and well-known libraries when
+the semantics match. Conversely, avoid names that wrongly suggest a relation to
+them.
